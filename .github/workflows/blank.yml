@@ -12,4 +12,5 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - run: echo "push"
+      - run: echo "workflow"
   
