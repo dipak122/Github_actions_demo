@@ -3,10 +3,11 @@ name: This is a new workflow
 on: workflow_dispatch
 
 jobs:
+  job1:
     runs-on: ubuntu-latest
     steps:
       - run: echo "hello"
-  
+  job2:  
     runs-on: ubuntu-slim
     steps:
       - name: 1st line
