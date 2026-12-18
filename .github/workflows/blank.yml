@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - name: 1st line
-        run: echo "hello
-      - run: echo "workflow"
+        run: echo "hello"
+      - run: |
+          echo "workflow"
+          echo "last line"
   
