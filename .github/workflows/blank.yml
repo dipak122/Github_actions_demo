@@ -11,6 +11,7 @@ jobs:
   push:
     runs-on: ubuntu-slim
     steps:
-      - run: echo "push"
+      - name: 1st line
+        run: echo "hello
       - run: echo "workflow"
   
