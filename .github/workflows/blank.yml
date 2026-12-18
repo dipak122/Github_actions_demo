@@ -3,12 +3,10 @@ name: This is a new workflow
 on: workflow_dispatch
 
 jobs:
-  build:
     runs-on: ubuntu-latest
     steps:
       - run: echo "hello"
   
-  push:
     runs-on: ubuntu-slim
     steps:
       - name: 1st line
