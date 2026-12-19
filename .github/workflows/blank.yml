@@ -12,7 +12,6 @@ jobs:
     steps:
       - name: 1st line
         run: echo "hello"
-      - run: |
-          echo "workflow"
-          echo "last line"
+      - run: echo "workflow"
+      - run: echo "last line"
   
