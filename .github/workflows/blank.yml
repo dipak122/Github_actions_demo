@@ -20,5 +20,5 @@ jobs:
       - name: last line
         uses: actions/upload-artifact@v4
         with:
-          path: ./myfile.txt
+          path: file2.txt
   
