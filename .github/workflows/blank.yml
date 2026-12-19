@@ -18,7 +18,7 @@ jobs:
       - run: echo "workflow"
       - run: echo last line
       - name: create file
-        run : echo "" >> myfile.txt
+        run : echo "this is a sample" >> myfile.txt
       - name: last line
         uses: actions/upload-artifact@v4
         with:
