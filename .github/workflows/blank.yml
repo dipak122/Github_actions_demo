@@ -2,7 +2,7 @@ name: This is a new workflow
 
 on:
   push:
-    branches: [ "main", "feature*"]
+    branches-ignore: [ "main", "feature*"]
   workflow_dispatch:
 
 jobs:
