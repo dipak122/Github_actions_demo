@@ -17,8 +17,10 @@ jobs:
         run: echo "hello"
       - run: echo "workflow"
       - run: echo last line
+      - name: create file
+        run : echo "" >> myfile.txt
       - name: last line
         uses: actions/upload-artifact@v4
         with:
-          path: file2.txt
+          path: ./myfile.txt
   
