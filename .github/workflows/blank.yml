@@ -4,6 +4,8 @@ on:
   push:
     branches: [ "main", "!feature*"]
   workflow_dispatch:
+env:
+  var1: this is var1
 
 jobs:
   job1:
@@ -14,7 +16,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - name: 1st line
-        run: echo "hello"
+        run: echo "hello $var1 "
       - run: echo "workflow"
       - run: echo last line
       - name: create file
