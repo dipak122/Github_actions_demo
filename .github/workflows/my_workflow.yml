@@ -11,6 +11,8 @@ env:
   
 
 jobs:
+  workflow_caller_job:
+    uses: ./.github/workflows/version.yml
   job1:
     runs-on: ubuntu-latest
     outputs:
@@ -22,18 +24,20 @@ jobs:
   job2:  
     runs-on: ubuntu-slim
     environment: PROD
-    needs: job1
+    needs: [job1 , workflow_caller_job]
     steps:
       - name: Step 1st
-        run: echo "hello this is environment variabble $LOCAL_var1 \n" >> myfile.txt
-      - run: echo "checking output values ${{ needs.job1.outputs.job1_var}}\n " >> myfile.txt
+        run: echo "hello this is environment variabble $LOCAL_var1\n" >> myfile.txt
       - run: |
-          echo "workflow repository/secrets variable  $ENV_VAR  ${{ secrets.PROD_VAR1 }} \n" >> myfile.txt
+          echo "checking output values ${{ needs.job1.outputs.job1_var}}\n" >> myfile.txt
+          echo "checking output values ${{ needs.workflow_caller_job.outputs.my_version}}\n" >> myfile.txt
+      - run: |
+          echo "workflow repository/secrets variable  $ENV_VAR  ${{ secrets.PROD_VAR1 }}\n" >> myfile.txt
           # exit 1
       - name: Step 2 run this step due to always()
         if: always()
         run: echo "var2=github env variable" >> "$GITHUB_ENV"
-      - run: echo "check Github_env i.e $var2 \n" >> myfile.txt
+      - run: echo "check Github_env i.e $var2\n" >> myfile.txt
       - name: Uploading Artifacts
         uses: actions/upload-artifact@v4
         with:
