@@ -24,7 +24,7 @@ jobs:
         run: echo "hello this is environment variabble $LOCAL_var1 " >> myfile.txt
       - run: |
           echo "workflow repository/secrets variable  $ENV_VAR  ${{ secrets.PROD_VAR1 }} " >> myfile.txt
-          exit 1
+          # exit 1
       - name: run this step 
         if: always()
         run: echo "last=line" >> "$GITHUB_ENV"
