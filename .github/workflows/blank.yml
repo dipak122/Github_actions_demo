@@ -5,7 +5,7 @@ on:
     branches: [ "main", "!feature*"]
   workflow_dispatch:
 env:
-  var1: "this is var1"
+  var1: "Dipak How are You!"
 
 jobs:
   job1:
@@ -16,13 +16,13 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - name: 1st line
-        run: echo "hello $var1 "
+        run: echo "hello this is environment variabble $var1 "
       - run: echo "workflow"
       - run: echo last line
       - name: create file
         run : echo "this is a sample" >> myfile.txt
-      # - name: last line
-      #   uses: actions/upload-artifact@v4
-      #   with:
-      #     path: ./myfile.txt
+      - name: last line
+        uses: actions/upload-artifact@v4
+        with:
+          path: ./myfile.txt
   
