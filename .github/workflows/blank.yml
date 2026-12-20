@@ -22,8 +22,12 @@ jobs:
     steps:
       - name: 1st line
         run: echo "hello this is environment variabble $LOCAL_var1 " >> myfile.txt
-      - run: echo "workflow repository/secrets variable  $ENV_VAR  ${{ secrets.PROD_VAR1 }} " >> myfile.txt
-      - run: echo last line >> "$GITHUB_ENV"
+      - run: |
+          echo "workflow repository/secrets variable  $ENV_VAR  ${{ secrets.PROD_VAR1 }} " >> myfile.txt
+          exit 1
+      - name: run this step 
+        if: always()
+        run: echo "last=line" >> "$GITHUB_ENV"
       - run: echo $GITHUB_ENV >> myfile.txt
       - name: Uploading Artifacts
         uses: actions/upload-artifact@v4
