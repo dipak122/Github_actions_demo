@@ -26,6 +26,8 @@ jobs:
   job2:  
     runs-on: ${{  matrix.os }}
     strategy:
+      max-parallel: 1
+      fail-fast: true
       matrix:
         include:
           - os: ubuntu-slim
