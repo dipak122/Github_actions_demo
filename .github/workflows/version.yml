@@ -1,0 +1,16 @@
+name: Resuable workflow
+
+on:
+  workflow_call:
+    outputs:
+      my_version:
+        value: ${{ jobs.build.outputs.version }}
+
+jobs:
+  build:
+    runs-on: ubuntu-slim
+    outputs:
+      version: ${{ steps.version1.outputs.Version }}
+    steps:
+      - id: version1
+        run: echo "Version=19.4.5" >> "$GITHUB_OUTPUT"
