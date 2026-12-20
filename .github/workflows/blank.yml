@@ -5,7 +5,10 @@ on:
     branches: [ "main", "!feature*"]
   workflow_dispatch:
 env:
-  var1: "Dipak How are You!"
+  LOCAL_var1: "Dipak How are You!"
+  ENV_VAR: ${{ vars.PROD_VAR}}
+  SECRETS_VAR: ${{ secrets.PROD }}
+  
 
 jobs:
   job1:
@@ -16,12 +19,10 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - name: 1st line
-        run: echo "hello this is environment variabble $var1 "
-      - run: echo "workflow"
+        run: echo "hello this is environment variabble $LOCAL_var1 " >> myfile.txt
+      - run: echo "workflow repository/secrets variable  $ENV_VAR $SECRETS_VAR " >> myfile.txt
       - run: echo last line
-      - name: create file
-        run : echo "this is a sample" >> myfile.txt
-      - name: last line
+      - name: Uploading Artifacts
         uses: actions/upload-artifact@v4
         with:
           path: ./myfile.txt
