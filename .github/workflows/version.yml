@@ -5,6 +5,10 @@ on:
     outputs:
       my_version:
         value: ${{ jobs.build.outputs.version }}
+    inputs:
+      java_version:
+        required: false
+        type: string
 
 jobs:
   build:
@@ -13,4 +17,4 @@ jobs:
       version: ${{ steps.version1.outputs.Version }}
     steps:
       - id: version1
-        run: echo "Version=19.4.5" >> "$GITHUB_OUTPUT"
+        run: echo "Version=${{ inputs.java_version }}" >> "$GITHUB_OUTPUT"
