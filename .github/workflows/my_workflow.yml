@@ -23,11 +23,16 @@ jobs:
       - run: echo "job1 step2 $job1_var "
   job2:  
     runs-on: ubuntu-slim
+    strategy:
+      matrix:
+        java_version: [12,21,8]
     environment: PROD
     needs: [job1 , workflow_caller_job]
     steps:
       - name: Step 1st
         run: echo "hello this is environment variabble $LOCAL_var1\n" >> myfile.txt
+      - name: Java version
+        run : echo "Current java version is - ${{ matrix.java_version }}"  >> myfile.txt
       - run: |
           echo "checking output values ${{ needs.job1.outputs.job1_var}}\n" >> myfile.txt
           echo "checking output values ${{ needs.workflow_caller_job.outputs.my_version}}\n" >> myfile.txt
