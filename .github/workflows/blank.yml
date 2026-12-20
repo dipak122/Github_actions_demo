@@ -13,21 +13,27 @@ env:
 jobs:
   job1:
     runs-on: ubuntu-latest
+    outputs:
+      job1_var: ${{ steps.ver.outputs.version }}
     steps:
-      - run: echo hello
+      - id: ver
+        run: echo "version=1.45" >> $GITHUB_OUTPUT
+      - run: echo "job1 step2 $job1_var "
   job2:  
     runs-on: ubuntu-slim
-    # environment: PROD
+    environment: PROD
+    needs: job1
     steps:
       - name: Step 1st
-        run: echo "hello this is environment variabble $LOCAL_var1 " >> myfile.txt
+        run: echo "hello this is environment variabble $LOCAL_var1 \n" >> myfile.txt
+      - run: echo "checking output values ${{ needs.job1.outputs.job1_var}}\n " >> myfile.txt
       - run: |
-          echo "workflow repository/secrets variable  $ENV_VAR  ${{ secrets.PROD_VAR1 }} " >> myfile.txt
+          echo "workflow repository/secrets variable  $ENV_VAR  ${{ secrets.PROD_VAR1 }} \n" >> myfile.txt
           # exit 1
       - name: Step 2 run this step due to always()
         if: always()
         run: echo "var2=github env variable" >> "$GITHUB_ENV"
-      - run: echo "check Github_env i.e $var2" >> myfile.txt
+      - run: echo "check Github_env i.e $var2 \n" >> myfile.txt
       - name: Uploading Artifacts
         uses: actions/upload-artifact@v4
         with:
