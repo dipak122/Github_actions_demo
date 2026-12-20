@@ -13,6 +13,8 @@ env:
 jobs:
   workflow_caller_job:
     uses: ./.github/workflows/version.yml
+    with:
+      java_version: "211"
   job1:
     runs-on: ubuntu-latest
     outputs:
@@ -25,6 +27,9 @@ jobs:
     runs-on: ${{  matrix.os }}
     strategy:
       matrix:
+        include:
+          - os: ubuntu-slim
+            java_version: 45
         os: [ubuntu-latest, windows-latest]
         java_version: [12,21,8]
     environment: PROD
