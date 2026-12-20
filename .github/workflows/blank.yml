@@ -4,6 +4,7 @@ on:
   push:
     branches: [ "main", "!feature*"]
   workflow_dispatch:
+
 env:
   LOCAL_var1: "Dipak How are You!"
   ENV_VAR: ${{ vars.PROD_VAR}}
@@ -17,6 +18,9 @@ jobs:
       - run: echo hello
   job2:  
     runs-on: ubuntu-slim
+    environment: PROD
+    env: 
+      SECRETS_VAR: ${{ secrets.PROD_VADFDSDFDSFR1 }}
     steps:
       - name: 1st line
         run: echo "hello this is environment variabble $LOCAL_var1 " >> myfile.txt
