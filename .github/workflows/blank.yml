@@ -7,7 +7,7 @@ on:
 env:
   LOCAL_var1: "Dipak How are You!"
   ENV_VAR: ${{ vars.PROD_VAR}}
-  SECRETS_VAR: ${{ secrets.PROD }}
+  SECRETS_VAR: ${{ secrets.PROD_VAR1 }}
   
 
 jobs:
