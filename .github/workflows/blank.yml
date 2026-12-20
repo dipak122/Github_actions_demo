@@ -1,13 +1,12 @@
-name: This is a new workflow
-
+name: This is a my workflow
 on:
   push:
     branches: [ "main", "!feature*"]
   workflow_dispatch:
 
 env:
-  LOCAL_var1: "Dipak How are You!"
-  ENV_VAR: ${{ vars.PROD_VAR}}
+  LOCAL_var1: "I am local var1!"
+  ENV_VAR: ${{ vars.PROD_VAR }}
  # SECRETS_VAR: ${{ secrets.PROD_VADFDSDFDSFR1 }}
   
 
@@ -20,15 +19,15 @@ jobs:
     runs-on: ubuntu-slim
     environment: PROD
     steps:
-      - name: 1st line
+      - name: Step 1st
         run: echo "hello this is environment variabble $LOCAL_var1 " >> myfile.txt
       - run: |
           echo "workflow repository/secrets variable  $ENV_VAR  ${{ secrets.PROD_VAR1 }} " >> myfile.txt
           # exit 1
-      - name: run this step 
+      - name: Step 2 run this step due to always()
         if: always()
-        run: echo "last=line" >> "$GITHUB_ENV"
-      - run: echo $GITHUB_ENV >> myfile.txt
+        run: echo "var2=github env variable" >> "$GITHUB_ENV"
+      - run: echo "check Github_env i.e $var2" >> myfile.txt
       - name: Uploading Artifacts
         uses: actions/upload-artifact@v4
         with:
