@@ -17,7 +17,7 @@ jobs:
       - run: echo hello
   job2:  
     runs-on: ubuntu-slim
-    environment: PROD
+    # environment: PROD
     steps:
       - name: Step 1st
         run: echo "hello this is environment variabble $LOCAL_var1 " >> myfile.txt
