@@ -8,7 +8,7 @@ on:
         value: ${{ jobs.build.outputs.version }}
     inputs:
       java_version:
-        required: false
+        required: true
         type: string
 
 jobs:
