@@ -1,6 +1,7 @@
 name: Resuable workflow
 
 on:
+  workflow_dispatch: 
   workflow_call:
     outputs:
       my_version:
